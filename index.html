@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TilikDiagram</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/format.js"></script>
+  <script defer src="src/audit.js"></script>
+  <script defer src="src/preview.js"></script>
+  <script defer src="src/sample.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="shell mast-inner"><strong>TilikDiagram</strong><span>Pemeriksa tata letak Draw.io</span></div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <h1>Tinjau tata letak</h1>
+        <p>Temukan kotak yang bertumpuk dan konektor yang perlu ditinjau.</p>
+      </div>
+      <div class="import-actions">
+        <input id="file" type="file" accept=".drawio,.xml,application/xml,text/xml" hidden>
+        <button type="button" id="example">Muat contoh</button>
+        <button type="button" id="open-file" class="primary">Buka diagram</button>
+      </div>
+    </header>
+    <div class="session">
+      <div class="file-info">
+        <strong id="filename">Belum ada berkas</strong>
+        <span id="file-detail">.drawio atau .xml · hingga 4 MiB</span>
+      </div>
+      <div class="page-tools">
+        <label for="page">Halaman</label>
+        <select id="page" disabled><option>—</option></select>
+        <button type="button" id="download" disabled>Unduh CSV</button>
+      </div>
+    </div>
+    <p id="status" class="status" role="status" hidden></p>
+    <div class="workspace">
+      <section class="panel diagram-panel" aria-labelledby="preview-title">
+        <div class="panel-head">
+          <h2 id="preview-title">Pratinjau</h2>
+          <div class="zoom">
+            <button type="button" id="out" aria-label="Perkecil diagram" disabled>−</button>
+            <button type="button" id="in" aria-label="Perbesar diagram" disabled>+</button>
+            <button type="button" id="fit" disabled>Pas layar</button>
+          </div>
+        </div>
+        <div class="canvas-area">
+          <div id="empty" class="empty"><strong>Mulai dari satu diagram</strong><p>Buka berkas atau muat contoh untuk menelusuri temuan di sini.</p></div>
+          <canvas id="canvas" role="img" aria-label="Pratinjau kotak dan konektor diagram" hidden></canvas>
+        </div>
+        <p id="legend" class="caption" hidden>Garis putus-putus adalah perkiraan. Pilih temuan untuk melihat posisi dan rincian.</p>
+        <p id="unsupported" class="caption" hidden></p>
+      </section>
+      <section class="panel findings" aria-labelledby="findings-title">
+        <div class="panel-head">
+          <h2 id="findings-title">Temuan <span id="count" hidden></span></h2>
+        </div>
+        <div class="list-filter"><label for="kind">Jenis</label><select id="kind" disabled>
+          <option value="all">Semua jenis</option>
+          <option value="overlap">Kotak bertumpuk</option>
+          <option value="crossing">Segmen menembus kotak</option>
+          <option value="endpoint">Ujung tanpa acuan</option>
+        </select></div>
+        <p id="list-empty" class="list-empty">Temuan tampil setelah halaman diperiksa.</p>
+        <ul id="issues" class="issue-list" aria-label="Daftar temuan"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
